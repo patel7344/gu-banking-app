@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Successful</title>
+</head>
+<body>
+<h2>Welcome</h2>
+<p>Customer name: <span th:text="${user.name}"></span></p>
+<p>Username (login): <span th:text="${user.account.name}"></span></p>
+<p>Banking ID: <span th:text="${user.bankingId}"></span></p>
+<p>Current balance: <span th:text="${user.balance}"></span></p>
+
+<p><a th:href="@{/}">Back to home</a></p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Account</title>
+</head>
+<body>
+<h2>Create Account</h2>
+
+<form th:action="@{/create-account}" method="post">
+    <p>
+        Username:
+        <input type="text" name="username" required/>
+    </p>
+    <p>
+        Password:
+        <input type="password" name="password" required/>
+    </p>
+    <p>
+        Display name:
+        <input type="text" name="displayName" required/>
+    </p>
+    <button type="submit">Create</button>
+</form>
+
+<p><a th:href="@{/}">Back to Home</a></p>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>GU Banking - Account</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="card">
+        <h1 class="card-title">Account Dashboard</h1>
+
+        <div class="row">
+            <div class="col-half">
+                <p>Username: <strong th:text="${user.name}">username</strong></p>
+                <p>Account ID: <strong th:text="${user.account.id}">0</strong></p>
+                <p>Banking ID: <strong th:text="${user.bankingId}">banking-id</strong></p>
+                <p>Current balance: <strong th:text="${user.balance}">0.00</strong></p>
+
+                <p>
+                    <a th:href="@{/transactions(bankingId=${user.bankingId})}">View transaction history</a>
+                </p>
+                <p>
+                    <a th:href="@{/logout}">Logout</a>
+                </p>
+            </div>
+
+            <div class="col-half">
+                <h2 style="font-size:16px;margin-top:0;">Make a Deposit</h2>
+                <form th:action="@{/deposit}" method="post">
+                    <input type="hidden" name="bankingId" th:value="${user.bankingId}"/>
+                    <label>Amount</label>
+                    <input type="number" name="amount" step="0.01" min="0.01" required/>
+                    <button type="submit" class="btn btn--primary">Deposit</button>
+                </form>
+
+                <h2 style="font-size:16px;margin-top:20px;">Transfer Money</h2>
+                <form th:action="@{/transfer}" method="post">
+                    <input type="hidden" name="senderBankingId" th:value="${user.bankingId}"/>
+
+                    <label>Receiver account number</label>
+                    <input type="number" name="receiverAccountId" required/>
+
+                    <label>Amount</label>
+                    <input type="number" name="amount" step="0.01" min="0.01" required/>
+
+                    <button type="submit" class="btn btn--primary">Transfer</button>
+                </form>
+
+                <p th:if="${success}" th:text="${success}" class="message-success"></p>
+                <p th:if="${error}" th:text="${error}" class="message-error"></p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

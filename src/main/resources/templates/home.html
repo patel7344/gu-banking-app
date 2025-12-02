@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>GU Banking - Home</title>
+</head>
+<body>
+<h1>Welcome to GU Banking</h1>
+
+<p>Please choose an option:</p>
+<ul>
+    <li><a th:href="@{/create-account}">Create Account</a></li>
+    <li><a th:href="@{/login}">Login</a></li>
+</ul>
+
+<p th:if="${error != null}" th:text="${error}" style="color:red"></p>
+
+</body>
+</html>

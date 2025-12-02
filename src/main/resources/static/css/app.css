@@ -1,0 +1,83 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #111;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;      /* center vertically */
+    justify-content: center;  /* center horizontally */
+    padding: 32px 16px;
+}
+
+
+.card {
+    width: 100%;
+    max-width: 900px;
+    background-color: #ffffff;
+    padding: 24px 32px 28px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card--narrow {
+    max-width: 420px;
+}
+
+.card-title {
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cfcfcf;
+    border-radius: 2px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    background-color: #fafafa;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 2px;
+    border: none;
+    background-color: #333333;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn--primary {
+    min-width: 120px;
+}
+
+.btn:hover {
+    background-color: #000000;
+}
+
+.message-error {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #c53030;
+}

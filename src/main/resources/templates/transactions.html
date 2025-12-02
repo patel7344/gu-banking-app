@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>GU Banking - Transactions</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<div class="page-wrapper">
+    <div class="card">
+        <h1 class="card-title">Transaction History</h1>
+
+        <p>Banking ID: <strong th:text="${bankingId}">banking-id</strong></p>
+        <p>
+            <a th:href="@{/account(bankingId=${bankingId})}">Back to account</a>
+        </p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Date &amp; Time</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Balance After</th>
+                <th>Sender</th>
+                <th>Receiver</th>
+                <th>Message</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="tx : ${transactions}">
+                <td th:text="${#temporals.format(tx.createdAt, 'yyyy-MM-dd HH:mm:ss')}">2025-01-01 12:00:00</td>
+                <td th:text="${tx.transactionType}">DEPOSIT</td>
+                <td th:text="${tx.amount}">0.00</td>
+                <td th:text="${tx.balanceAfter}">0.00</td>
+                <td th:text="${tx.sender != null ? tx.sender.name : '-'}">sender</td>
+                <td th:text="${tx.receiver != null ? tx.receiver.name : '-'}">receiver</td>
+                <td th:text="${tx.message}">message</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(transactions)}">
+                <td colspan="7">No transactions found.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

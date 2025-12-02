@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Deposit Successful</title></head>
+<body>
+<h2>Deposit Successful</h2>
+<p>New balance: <span th:text="${tx.balanceAfter}"></span></p>
+<p><a th:href="@{/}">Back to home</a></p>
+</body>
+</html>
